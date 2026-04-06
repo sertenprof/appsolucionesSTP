@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Soluciones STP</title>
+
+  <style>
+    :root {
+      --verde-oscuro: #161750;
+      --verde-medio: #2a2c8f;
+      --verde-claro: #407ec5;
+      --naranja: #ff9800;
+      --gris-claro: #f5f5f5;
+      --gris-medio: #e0e0e0;
+      --texto: #333;
+    }
+
+    /* Reset y utilidades */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--texto);
+      background: #fff;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* BANNER */
+    .banner {
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde-medio));
+      color: #fff;
+      padding: 20px 20px;
+      text-align: center;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      height: 64px;
+      width: auto;
+      border-radius: 10px;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    }
+
+    .empresa-info h1 {
+      color: #fff;
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .empresa-info p {
+      color: #fff;
+      font-size: 12px;
+      opacity: .95;
+    }
+
+    .banner h2 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .banner p {
+      font-size: 16px;
+      opacity: .95;
+    }
+
+    .cart-btn {
+      background: var(--naranja);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .whatsapp {
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+    }
+
+    /* FILTROS */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 2px solid #ccc;
+      /* la línea divisoria */
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 2px solid var(--verde-claro);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--verde-claro);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .servicios h2 {
+      font-size: 28px;
+      margin-bottom: 4px;
+      color: #0f278f;
+    }
+
+    /* PRODUCTOS */
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 28px 0;
+    }
+
+    .producto-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    }
+
+    .producto-imagen {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: var(--gris-claro);
+    }
+
+    .producto-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .producto-categoria {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .producto-nombre {
+      font-size: 18px;
+      color: var(--verde-oscuro);
+      font-weight: 800;
+    }
+
+    .producto-descripcion {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.3;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    /* FOOTER DE TARJETA: precio + botón */
+    .producto-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      gap: 10px;
+    }
+
+    .producto-precio {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--naranja);
+    }
+
+    .btn-agregar {
+      background: var(--verde-claro);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-agregar:hover {
+      background: var(--verde-medio);
+      transform: scale(1.02);
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      overflow: auto;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
+    }
+
+    .modal-header {
+      background: var(--verde-oscuro);
+      color: #fff;
+      padding: 14px;
+      border-radius: 12px 12px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    .modal-footer {
+      padding: 16px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      /* antes estaba flex-end */
+    }
+
+    .btn-primary {
+      background: #e4dfdf;
+      color: #686363;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .cart-btn2 {
+      background: var(--naranja);
+      color: #fff;
+      border: none;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--verde-oscuro);
+      color: #fff;
+      padding: 40px 0 20px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .footer-section h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--naranja);
+    }
+
+    .footer-section p {
+      margin: 6px 0;
+      opacity: .95;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      opacity: .9;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .productos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .logo-section {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .banner h2 {
+        font-size: 22px;
+      }
+
+      .productos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+
+    /* Ajuste para pantallas pequeñas */
+    @media (max-width: 768px) {
+      .filters {
+        justify-content: center;
+        gap: 8px;
+      }
+    }
+
+    /* Importante: en pantallas pequeñas, apilar precio y botón */
+    @media (max-width: 600px) {
+      .producto-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-agregar {
+        width: 100%;
+        margin-top: 8px;
+      }
+    }
+
+    /* utilidades */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="logo-section">
+      <img src="https://i.ibb.co/ZpG4XwTn/2-Logo-800x279.png" alt="SOLUCIONES STP" class="logo" />
+      <div class="empresa-info">
+      </div>
+    </div>
+    <div class="container">
+      <h1>SOLUCIONES STP</h1>
+      <h2>Bienvenido a Servicio de Teneduría Profesional</h2>
+      <p>Gestión comercial, contable y tributaria</p>
+    </div>
+    <div class="whatsapp">
+      <a href="https://wa.me/5358755513/?text=Hola+me+interesa+contactarlo" target="_blank">
+        <button class="cart-btn">WHATSAPP</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="servicios">
+    <div class="filters">
+      <h2>SERVICIOS</h2>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="productos-section container">
+    <div id="productosGrid" class="productos-grid"></div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modalContactoPromo" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <strong>Información del Servicio</strong>
+        <button id="cancelModalPromo" class="btn-primary">Cerrar</button>
+      </div>
+      <div id="modalInfoBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <a id="whatsappLink" href="#" target="_blank"><button class="cart-btn2">CONTACTAR POR WHATSAPP</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>SOLUCIONES STP</h4>
+          <p>Gestión comercial, legal y tributaria con confianza</p>
+        </div>
+        <div class="footer-section">
+          <h4>Contacto</h4>
+          <p>Calle 49 entre 22 y 24</p>
+          <p>58755513</p>
+        </div>
+        <div class="footer-section">
+          <h4>Horario</h4>
+          <p>Lunes a Sábado: 7:00 AM - 7:00 PM</p>
+          <p>Domingos: 8:00 AM - 2:00 PM</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SOLUCIONES STP - Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Datos mínimos (locales)
+    const SERVICIOS = [
+      { id: 1, nombre: "SERVICIO DE TENEDURÍA DE LIBROS", precio: "$5.000 Semanal", descripcion: "Gestión contable y comercial.", imagen: "https://i.ibb.co/20G2bdjr/Oficina300x200.jpg" },
+      { id: 2, nombre: "Revisión y redacción de documentos legales", precio: "$2.000", descripcion: "Documentación legal.", imagen: "https://i.ibb.co/7d5fFL1D/Legal300x248.png" },
+      { id: 3, nombre: "Confección de fichas de costo", precio: "$500", descripcion: "Fichas de costo profesionales.", imagen: "https://i.ibb.co/Q361hMQ4/Ficha-de-costo300x200.jpg" },
+      { id: 4, nombre: "Cálculo y llenado de declaración jurada", precio: "De $500 a $2000", descripcion: "Asesoría tributaria.", imagen: "https://i.ibb.co/N6BqySfn/Impuesto.png" }
+    ];
+
+    // Explicaciones largas (HTML) para mostrar en el modal
+    const EXPLICACIONES = {
+      1: `
+    <ul style="margin-left:18px;line-height:1.5">
+      <li><strong>Control y análisis de ingresos, costos, gastos y utilidades.</strong></li>
+      <li><strong>Control y análisis de puntos de venta.</strong></li>
+      <li><strong>Control y análisis de inventarios.</strong></li>
+      <li><strong>Registro de ingresos, gastos y nómina mensual.</strong></li>
+      <li><strong>Resumen semanal detallado de la rentabilidad del negocio.</strong></li>
+      <li><strong>Gestión comercial:</strong> declaración jurada para mercancías; control de mercancías para la venta; facturación y negociación.</li>
+    </ul>
+  `
+    };
+
+    // Helper seguro para insertar texto
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Render de tarjetas
+    function renderizarServicios(lista) {
+      const grid = document.getElementById("productosGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      if (!lista || lista.length === 0) {
+        grid.innerHTML = '<div class="loading"><p>No se encontraron servicios.</p></div>';
+        return;
+      }
+      lista.forEach(serv => {
+        const card = document.createElement("article");
+        card.className = "producto-card";
+        card.innerHTML = `
+      <img src="${escapeHtml(serv.imagen)}" alt="${escapeHtml(serv.nombre)}" class="producto-imagen">
+      <div class="producto-info">
+        <h3 class="producto-nombre">${escapeHtml(serv.nombre)}</h3>
+        <p class="producto-descripcion">${escapeHtml(serv.descripcion)}</p>
+        <div class="producto-footer">
+          <div>
+            <div class="producto-precio">${escapeHtml(serv.precio)}</div>
+          </div>
+          <button class="btn-agregar btn-contacto" data-id="${serv.id}">VER INFO</button>
+        </div>
+      </div>
+    `;
+        grid.appendChild(card);
+      });
+
+      // Conectar botones
+      document.querySelectorAll(".btn-contacto").forEach(btn => {
+        btn.addEventListener("click", e => {
+          abrirModalContactoConServicio(e.currentTarget.getAttribute("data-id"));
+        });
+      });
+    }
+
+    // Modal
+    function abrirModalContactoConServicio(id) {
+      const servicio = SERVICIOS.find(s => String(s.id) === String(id));
+      if (!servicio) return;
+      const modal = document.getElementById("modalContactoPromo");
+      const body = document.getElementById("modalInfoBody");
+      // Usar explicación larga si existe en EXPLICACIONES, si no usar la descripción corta
+      const explicacionLarga = EXPLICACIONES[id];
+      body.innerHTML = `
+    <h4 style="margin-bottom:8px">${escapeHtml(servicio.nombre)}</h4>
+    <p><strong>Precio:</strong> ${escapeHtml(servicio.precio)}</p>
+    <div style="margin-top:10px">
+      ${explicacionLarga ? explicacionLarga : `<p>${escapeHtml(servicio.descripcion)}</p>`}
+    </div>
+  `;
+      const waLink = document.getElementById("whatsappLink");
+      if (waLink) {
+        waLink.href = "https://wa.me/5358755513/?text=" + encodeURIComponent("Hola, me interesa el servicio: " + servicio.nombre);
+      }
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function cerrarModalPromo() {
+      const modal = document.getElementById("modalContactoPromo");
+      if (!modal) return;
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    // Inicialización
+    document.addEventListener("DOMContentLoaded", () => {
+      renderizarServicios(SERVICIOS);
+
+      // modal close
+      const closeBtn = document.getElementById("closeModalPromo");
+      const cancelBtn = document.getElementById("cancelModalPromo");
+      if (closeBtn) closeBtn.addEventListener("click", cerrarModalPromo);
+      if (cancelBtn) cancelBtn.addEventListener("click", cerrarModalPromo);
+    });
+  </script>
+</body>
+
+</html>
